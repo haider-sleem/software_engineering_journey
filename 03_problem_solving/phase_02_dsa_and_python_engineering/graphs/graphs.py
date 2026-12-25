@@ -1,5 +1,6 @@
 from collections import deque  # noqa
-from typing import List  # noqa
+from typing import List, Optional  # noqa
+import copy  # noqa
 
 # 1: Source: https://neetcode.io/problems/count-number-of-islands/history?list=neetcode150&submissionIndex=0
 
@@ -137,3 +138,89 @@ from typing import List  # noqa
 #                     biggest = max(biggest, area)
 
 #         return biggest
+
+
+# # 3: Source: https://neetcode.io/problems/clone-graph/question?list=neetcode150
+
+
+# # A: solution using copy.deepcopy()
+# # Definition for a Node.
+# class Node:
+#     def __init__(self, val=0, neighbors=None):
+#         self.val = val
+#         self.neighbors = neighbors if neighbors is not None else []
+
+
+# def cloneGraph(node: Optional["Node"]) -> Optional["Node"]:
+
+#     cloned_graph = copy.deepcopy(node)
+#     return cloned_graph
+
+
+# """
+# Runtime
+# 37ms
+# |
+# Beats 35.75%
+# Memory
+# 8.4 MB
+# |
+# Beats 91.71%
+# """
+
+
+# # B: solution using dfs
+# def cloneGraph2(node: Optional["Node"]) -> Optional["Node"]:
+#     """
+#     Create a deep copy of an undirected graph using DFS.
+
+#     Args:
+#         node: The starting node of the original graph.
+
+#     Returns:
+#         The starting node of the copied graph.
+#         Returns None if the input node is None.
+
+#     Approach:
+#         1. Use a dictionary to map original nodes to copied nodes.
+#         2. Use DFS to visit each node.
+#         3. Create a copy of each node only once.
+#         4. Connect copied nodes to their copied neighbors.
+#     """
+
+#     # Maps each original node to its copied node.
+#     clones = {}
+
+#     def dfs(node):
+#         # If this node was already copied, return its copy.
+#         # This prevents creating duplicate nodes and handles cycles.
+#         if node in clones:
+#             return clones[node]
+
+#         # Create a new node with the same value.
+#         clone = Node(node.val)
+
+#         # Save the copy before visiting its neighbors.
+#         # This helps DFS handle cycles.
+#         clones[node] = clone
+
+#         # Visit each neighbor and connect its copy to our new node.
+#         for neighbor in node.neighbors:
+#             clone.neighbors.append(dfs(neighbor))
+
+#         # Return the copied node with all its copied neighbors.
+#         return clone
+
+#     return dfs(node) if node else None
+
+
+# """
+# Runtime
+# 31ms
+# |
+# Beats 100.00%
+# Memory
+# 8.5 MB
+# |
+# Beats 81.47%
+# """
