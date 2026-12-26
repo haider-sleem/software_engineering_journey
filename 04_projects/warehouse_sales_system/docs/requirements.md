@@ -1,7 +1,8 @@
 # Warehouse Sales System
-## Software Requirements Specification (SRS)
+## Vision & Software Requirements Specification (SRS)
 
-- **Version:** 1.2
+
+- **Version:** 1.3
 - **Status:** Approved
 - **Document Type:** Vision & Requirements
 
@@ -16,6 +17,33 @@ The Warehouse Sales System is a command-line inventory management application de
 ## 2. Project Goal
 
 The primary goal of this project is educational. It serves as a practical platform for applying software engineering principles and backend development concepts throughout the learning process. At the same time, the project is designed to evolve gradually into the foundation of a full ERP system, with new features and architectural improvements added step by step as new knowledge and skills are acquired.
+
+### 2.1 Business Requirements & Vision Context
+
+#### Vision Statement
+For learners and developers practicing Python and software engineering, who need a realistic project to apply requirements, DSA, persistence, and backend concepts incrementally, the **Warehouse Sales System** is an **educational CLI inventory and sales application** that provides core product, inventory, and sales workflows while enforcing disciplined requirements, phased scope, and architectural refactoring. Unlike isolated tutorial scripts, our project evolves through documented phases, explicit technical debt, and verifiable engineering trade-offs.
+
+#### Business Objectives
+- Provide a realistic, incrementally evolving codebase for applying Software Engineering and Python backend fundamentals.
+- Maintain traceability between documentation (SRS, ToDo, README) and implementation status.
+- Progress safely from procedural/in-memory design toward modular, JSON-persisted, OOP, SQL, and API stages without premature over-engineering.
+- Produce a defensible portfolio artifact demonstrating clean requirements and engineering decision-making.
+
+#### Success Metrics
+- Every implemented requirement is tracked with an explicit status (`Planned`, `Partially Implemented`, `Implemented`, `Verified`).
+- Codebase handles invalid CLI inputs gracefully without crashing.
+- Each phase delivers at least one concrete, verified improvement (e.g., valuation/low-stock in Phase 2, JSON persistence, refactoring) without breaking existing workflows.
+- Architectural boundaries remain clean enough to swap JSON for SQL and CLI for API in later phases.
+
+#### Business Risks & Assumptions
+- **Risks:** Scope creep (trying to build a full ERP prematurely), over-engineering early phases, or accumulating unmanaged technical debt.
+- **Assumptions:** Single local user, small-to-medium in-memory/JSON data volume, no concurrency or authentication required in early phases.
+- **Dependencies:** Learning roadmap sequence (e.g., JSON before SQL, procedural before OOP) and Python 3.11+ environment.
+
+#### Project Priorities (Wiegers 5 Dimensions)
+- **Driver (Primary objective):** Code Quality, Maintainability, and Educational/Architectural Progression.
+- **Constraint:** Roadmap sequencing (avoid premature OOP/SQL/patterns) and CLI single-user environment.
+- **Degree of Freedom:** Feature Scope per phase—new features are accepted or deferred using the *Feature Timing Test* in `ToDo.md`.
 
 ---
 
@@ -258,6 +286,7 @@ To maintain accurate tracking, requirements will follow these mutually exclusive
 | 1.0 | 2026-10-24 | Project Owner | **Approved**. Aligned Q-04 and FR-39 with phases, clarified barcode scope, added selling-price note to Inventory Valuation, and clarified phase scope. |
 | 1.1 | 2026-10-24 | Project Owner | Corrected FR-09, FR-11, FR-16, FR-24 statuses. Updated FR-02 wording. Added Sales Processing implementation note. |
 | 1.2 | 2026-11-11 | Project Owner | Marked FR-08 as Implemented with accurate scope (notification on stock change). Resolved Q-03 (per-product threshold, `<=` rule). |
+| 1.3 | 2026-12-26 | Project Owner | Added Vision Statement, Business Objectives, Success Metrics, Risks, and Priorities under Section 2.1; aligned document title to Vision & SRS. |
 
 ---
 
